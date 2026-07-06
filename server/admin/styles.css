@@ -171,6 +171,7 @@ tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
   cursor: pointer;
   font-size: 12.5px;
   padding: 4px 6px;
+  text-decoration: none;
 }
 .icon-btn:hover { color: var(--text); }
 .icon-btn.danger:hover { color: var(--critical); }

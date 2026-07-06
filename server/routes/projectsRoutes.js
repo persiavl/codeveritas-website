@@ -21,6 +21,20 @@ router.get("/", (req, res) => {
   res.json(projects);
 });
 
+router.get("/:id", (req, res) => {
+  const project = db.prepare("SELECT * FROM projects WHERE id = ?").get(req.params.id);
+  if (!project) return res.status(404).json({ error: "Project not found" });
+  res.json(project);
+});
+
+router.get("/:id/tickets", (req, res) => {
+  const tickets = db
+    .prepare("SELECT * FROM tickets WHERE project_id = ? ORDER BY status ASC, order_index ASC")
+    .all(req.params.id)
+    .map((row) => ({ ...row, labels: row.labels ? JSON.parse(row.labels) : [] }));
+  res.json(tickets);
+});
+
 router.post("/", (req, res) => {
   const { name, client_name, price, currency, payment_status, amount_paid, notes } = req.body || {};
   if (!name || !String(name).trim()) {

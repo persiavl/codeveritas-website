@@ -317,7 +317,7 @@ async function renderProjects() {
     <div class="toolbar"><div></div><button class="btn" id="add-project">+ Add Project</button></div>
     <div class="card">${renderTable(
       [
-        { label: "Name", render: (p) => `<strong>${esc(p.name)}</strong>` },
+        { label: "Name", render: (p) => `<a href="/admin/board/${p.id}" style="color:var(--text);font-weight:600;text-decoration:none;border-bottom:1px dotted var(--muted)">${esc(p.name)}</a>` },
         { label: "Client", render: (p) => esc(p.client_name) },
         { label: "Price", render: (p) => esc(formatMoney(p.price, p.currency)) },
         { label: "Payment", render: (p) => badge(p.payment_status, PAYMENT_BADGE[p.payment_status] || "neutral") },
@@ -325,7 +325,7 @@ async function renderProjects() {
         { label: "Remaining", render: (p) => esc(formatMoney(Math.max(p.price - p.amount_paid, 0), p.currency)) },
         {
           label: "",
-          render: (p) => `<div class="row-actions"><button class="icon-btn" data-edit-project="${p.id}">Edit</button><button class="icon-btn danger" data-delete-project="${p.id}">Delete</button></div>`,
+          render: (p) => `<div class="row-actions"><a class="icon-btn" href="/admin/board/${p.id}">Board</a><button class="icon-btn" data-edit-project="${p.id}">Edit</button><button class="icon-btn danger" data-delete-project="${p.id}">Delete</button></div>`,
         },
       ],
       projects,

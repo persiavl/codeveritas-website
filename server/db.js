@@ -83,6 +83,42 @@ db.exec(`
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
   );
+
+  CREATE TABLE IF NOT EXISTS tickets (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ticket_number INTEGER NOT NULL UNIQUE,
+    project_id INTEGER NOT NULL REFERENCES projects(id),
+    title TEXT NOT NULL,
+    description TEXT,
+    status TEXT NOT NULL DEFAULT 'planned',
+    priority TEXT NOT NULL DEFAULT 'medium',
+    assignee_id INTEGER REFERENCES admins(id),
+    labels TEXT,
+    due_date TEXT,
+    estimated_hours REAL,
+    spent_hours REAL,
+    order_index INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS ticket_comments (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ticket_id INTEGER NOT NULL REFERENCES tickets(id),
+    author_admin_id INTEGER REFERENCES admins(id),
+    text TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  -- A dedicated counter, not MAX(ticket_number): MAX() would let a deleted
+  -- ticket's number get reissued once it's no longer the highest in the
+  -- table, which breaks the "numbers are permanent" guarantee.
+  CREATE TABLE IF NOT EXISTS ticket_counter (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    next_number INTEGER NOT NULL DEFAULT 1001
+  );
 `);
+
+db.prepare("INSERT OR IGNORE INTO ticket_counter (id, next_number) VALUES (1, 1001)").run();
 
 module.exports = db;

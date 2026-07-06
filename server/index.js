@@ -29,6 +29,7 @@ const projectsRoutes = require("./routes/projectsRoutes");
 const potentialProjectsRoutes = require("./routes/potentialProjectsRoutes");
 const runningCostsRoutes = require("./routes/runningCostsRoutes");
 const maintenanceIncomeRoutes = require("./routes/maintenanceIncomeRoutes");
+const ticketsRoutes = require("./routes/ticketsRoutes.ts");
 const financeRoutes = require("./routes/financeRoutes");
 const adminsRoutes = require("./routes/adminsRoutes");
 
@@ -70,6 +71,7 @@ app.use("/api/projects", requireAuth, projectsRoutes);
 app.use("/api/potential-projects", requireAuth, potentialProjectsRoutes);
 app.use("/api/running-costs", requireAuth, runningCostsRoutes);
 app.use("/api/maintenance-income", requireAuth, maintenanceIncomeRoutes);
+app.use("/api/tickets", requireAuth, ticketsRoutes);
 app.use("/api/finance", requireAuth, financeRoutes);
 app.use("/api/admins", requireAuth, adminsRoutes);
 
@@ -79,6 +81,12 @@ app.use("/api/admins", requireAuth, adminsRoutes);
 // comes from the /api/* routes above, which are gated by requireAuth.
 app.use("/admin", express.static(path.join(__dirname, "admin")));
 app.get("/admin", (req, res) => res.sendFile(path.join(__dirname, "admin", "index.html")));
+
+// Project Dashboard / Kanban board — separate React+TS build (admin-client/),
+// its compiled output committed here just like the marketing site's dist.
+app.use("/admin/board", express.static(path.join(__dirname, "admin-board")));
+app.get("/admin/board/*", (req, res) => res.sendFile(path.join(__dirname, "admin-board", "index.html")));
+
 app.get("/admin/*", (req, res) => res.sendFile(path.join(__dirname, "admin", "index.html")));
 
 // The existing marketing site (built dist output) — served as-is.
