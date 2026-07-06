@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Code Veritas — Admin</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <nav class="sidebar">
+        <div class="brand">CODE <span>VERITAS</span></div>
+        <button class="nav-btn" data-tab="leads">Leads</button>
+        <button class="nav-btn" data-tab="contacts">Contacts</button>
+        <button class="nav-btn" data-tab="projects">Projects</button>
+        <button class="nav-btn" data-tab="potential">Potential Projects</button>
+        <button class="nav-btn" data-tab="costs">Running Costs</button>
+        <button class="nav-btn" data-tab="maintenance">Maintenance Income</button>
+        <button class="nav-btn" data-tab="finance">Financial Summary</button>
+        <button class="nav-btn" data-tab="admins">Admins</button>
+        <div class="nav-spacer"></div>
+        <button class="nav-btn" id="logout-btn">Log out</button>
+      </nav>
+      <main class="main" id="main"></main>
+    </div>
+    <div id="modal-root"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

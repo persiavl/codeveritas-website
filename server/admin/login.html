@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in — Code Veritas Admin</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="login-shell">
+      <div class="card login-card">
+        <h1>CODE <span style="color:var(--accent2)">VERITAS</span></h1>
+        <p class="subtitle">Admin dashboard</p>
+        <form id="login-form" class="form-grid" style="margin-top: 18px;">
+          <div class="form-field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" autocomplete="username" required />
+          </div>
+          <div class="form-field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <p id="error" class="form-error"></p>
+          <button type="submit" class="btn" style="width: 100%;">Sign in</button>
+        </form>
+      </div>
+    </div>
+    <script>
+      const form = document.getElementById("login-form");
+      const errorEl = document.getElementById("error");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorEl.textContent = "";
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+
+        try {
+          const res = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+          });
+          const body = await res.json();
+          if (!res.ok) {
+            errorEl.textContent = body.error || "Login failed";
+            return;
+          }
+          window.location.href = "/admin/";
+        } catch (err) {
+          errorEl.textContent = "Could not reach the server.";
+        }
+      });
+    </script>
+  </body>
+</html>
