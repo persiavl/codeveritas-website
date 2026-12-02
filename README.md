@@ -60,7 +60,9 @@ overwrite this patched file.
 
 ## Data & security notes
 
-- Data lives in `data/app.db` (SQLite, gitignored). Back it up like any
+- Data lives in `data/app.db` (SQLite, gitignored), or in `$DATA_DIR/app.db`
+  when the `DATA_DIR` environment variable is set — use that in production
+  to keep the database outside the app folder. Back it up like any
   other file — there's no separate database server.
 - Sessions are cookie-based (`express-session`), currently using the
   default in-memory store — fine for local/single-process use. If you
